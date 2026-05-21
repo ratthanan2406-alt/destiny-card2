@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Destiny Number 0-9</title>
+
+<style>
+    body{
+        margin:0;
+        font-family:Arial, sans-serif;
+        background:linear-gradient(180deg,#0f1020,#1b1035,#000);
+        color:white;
+        display:flex;
+        justify-content:center;
+        align-items:center;
+        min-height:100vh;
+        overflow:hidden;
+    }
+
+    .container{
+        text-align:center;
+        width:90%;
+        max-width:500px;
+    }
+
+    h1{
+        font-size:32px;
+        margin-bottom:10px;
+    }
+
+    .card{
+        background:rgba(255,255,255,0.08);
+        border:2px solid rgba(255,255,255,0.2);
+        border-radius:25px;
+        padding:20px;
+        backdrop-filter:blur(10px);
+        box-shadow:0 0 30px rgba(255,255,255,0.1);
+        transition:0.4s;
+    }
+
+    .number{
+        font-size:90px;
+        font-weight:bold;
+        margin:10px 0;
+        text-shadow:0 0 20px gold;
+    }
+
+    .meaning{
+        font-size:18px;
+        line-height:1.6;
+        margin-top:15px;
+    }
+
+    .image{
+        width:220px;
+        height:220px;
+        object-fit:cover;
+        border-radius:20px;
+        margin-top:15px;
+        border:3px solid rgba(255,255,255,0.2);
+        box-shadow:0 0 20px rgba(255,255,255,0.2);
+    }
+
+    button{
+        margin-top:25px;
+        padding:14px 28px;
+        font-size:18px;
+        border:none;
+        border-radius:15px;
+        cursor:pointer;
+        background:gold;
+        color:black;
+        font-weight:bold;
+        transition:0.3s;
+    }
+
+    button:hover{
+        transform:scale(1.05);
+        background:white;
+    }
+</style>
+</head>
+
+<body>
+
+<div class="container">
+    <h1>🔮 ไพ่เลขแห่งโชคชะตา 🔮</h1>
+
+    <div class="card">
+        <div class="number" id="number">?</div>
+
+        <img id="image" class="image"
+        src="https://picsum.photos/300"
+        alt="destiny image">
+
+        <div class="meaning" id="meaning">
+            กดปุ่มเพื่อสุ่มโชคชะตา...
+        </div>
+
+        <button onclick="randomDestiny()">
+            สุ่มเลขโชคชะตา
+        </button>
+    </div>
+</div>
+
+<script>
+
+const destiny = [
+
+{
+num:0,
+text:"จุดเริ่มต้นใหม่ ทุกอย่างยังเป็นไปได้ โชคชะตากำลังเปิดประตูใหม่ให้คุณ",
+img:"https://images.unsplash.com/photo-1506744038136-46273834b3fb"
+},
+
+{
+num:1,
+text:"พลังแห่งผู้นำ เชื่อมั่นในตัวเอง แล้วเส้นทางจะเปิดออก",
+img:"https://images.unsplash.com/photo-1517841905240-472988babdf9"
+},
+
+{
+num:2,
+text:"จิตวิญญาณแห่งสมดุล ฟังเสียงหัวใจและความรู้สึกของตัวเอง",
+img:"https://images.unsplash.com/photo-1493246507139-91e8fad9978e"
+},
+
+{
+num:3,
+text:"พลังแห่งความสร้างสรรค์ ช่วงเวลาที่ความฝันเริ่มเปล่งประกาย",
+img:"https://images.unsplash.com/photo-1495567720989-cebdbdd97913"
+},
+
+{
+num:4,
+text:"เสาหลักแห่งชีวิต ความมั่นคงและความอดทนจะนำโชคมาให้",
+img:"https://images.unsplash.com/photo-1500530855697-b586d89ba3ee"
+},
+
+{
+num:5,
+text:"การเปลี่ยนแปลงครั้งใหญ่กำลังมาถึง อย่ากลัวที่จะก้าวไปข้างหน้า",
+img:"https://images.unsplash.com/photo-1507525428034-b723cf961d3e"
+},
+
+{
+num:6,
+text:"พลังแห่งความรัก ความอบอุ่นและคนสำคัญจะเข้ามาเติมเต็ม",
+img:"https://images.unsplash.com/photo-1516589178581-6cd7833ae3b2"
+},
+
+{
+num:7,
+text:"ผู้ค้นหาความจริง คำตอบสำคัญกำลังรอคุณอยู่ภายในใจ",
+img:"https://images.unsplash.com/photo-1500534623283-312aade485b7"
+},
+
+{
+num:8,
+text:"พลังแห่งโชคลาภและความสำเร็จ โอกาสครั้งใหญ่กำลังใกล้เข้ามา",
+img:"https://images.unsplash.com/photo-1506748686214-e9df14d4d9d0"
+},
+
+{
+num:9,
+text:"การจบเพื่อเริ่มใหม่ ปล่อยสิ่งเก่า แล้วโชคชะตาจะพาคุณเติบโต",
+img:"https://images.unsplash.com/photo-1470770841072-f978cf4d019e"
+}
+
+];
+
+function randomDestiny(){
+
+    const random = Math.floor(Math.random() * destiny.length);
+
+    document.getElementById("number").innerText =
+    destiny[random].num;
+
+    document.getElementById("meaning").innerText =
+    destiny[random].text;
+
+    document.getElementById("image").src =
+    destiny[random].img;
+
+}
+
+</script>
+
+</body>
+</html>
